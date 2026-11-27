@@ -5,9 +5,9 @@ table.insert(M, {
 	enabled = true,
 })
 
--- table.insert(M, {
--- 	'sphamba/smear-cursor.nvim',
--- 	enabled = false,
--- })
+table.insert(M, {
+	'sphamba/smear-cursor.nvim',
+	enabled = false,
+})
 
 return M
