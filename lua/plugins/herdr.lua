@@ -69,6 +69,63 @@ local function codediff_review_labels()
 	end })
 end
 
+-- An agent's :terminal keeps its title (OSC 0/2) in b:term_title, and Neovim
+-- only redraws the outer title for the focused buffer. Forward the agent's title
+-- (Claude Code's session title) to the outer terminal so herdr-app names the tab
+-- after it, whichever buffer has focus.
+local function forward_agent_title()
+	if not vim.env.HC_TERMINAL_ID or not vim.api.nvim_ui_send then
+		return
+	end
+	local sent = nil
+
+	-- The agent's terminal: one that reported OSC 7501 status, else the current one.
+	local function agent_title()
+		local fallback = nil
+		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+			if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == 'terminal' then
+				local title = vim.b[buf].term_title
+				if vim.b[buf].herdr_7501 then
+					return title
+				end
+				if buf == vim.api.nvim_get_current_buf() then
+					fallback = title
+				end
+			end
+		end
+		return fallback
+	end
+
+	local function send(title)
+		-- OSC 2 cannot carry control characters.
+		title = (title or ''):gsub('%c', ' ')
+		if title == sent then
+			return
+		end
+		sent = title
+		vim.api.nvim_ui_send('\27]2;' .. title .. '\27\\')
+	end
+
+	local timer = vim.uv.new_timer()
+	timer:start(500, 1000, vim.schedule_wrap(function()
+		local title = agent_title()
+		-- A terminal's default title is its term:// name: not the agent's.
+		if title and not title:find('^term://') then
+			send(title)
+		end
+	end))
+
+	vim.api.nvim_create_autocmd('VimLeavePre', {
+		group = vim.api.nvim_create_augroup('KoalaAgentTitleHerdr', { clear = true }),
+		callback = function()
+			timer:stop()
+			if sent and sent ~= '' then
+				send('')
+			end
+		end,
+	})
+end
+
 -- Agents (kv --ai) run in a :terminal, which swallows their OSC 7501 status.
 -- Forward it to the outer terminal so herdr-app shows them. Only the forwarder:
 -- pane navigation stays with Navigator.nvim. Registers nothing outside herdr-core.
@@ -78,6 +135,7 @@ table.insert(M, {
 	config = function()
 		require('herdr-nvim-nav.status_forward').setup()
 		codediff_review_labels()
+		forward_agent_title()
 	end,
 })
 
