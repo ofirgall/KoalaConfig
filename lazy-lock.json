@@ -1,7 +1,7 @@
 {
   "AutoSave.nvim": { "branch": "main", "commit": "7d4ffcd8ff41e46099a405c9833ca8ab93a03659" },
   "Comment.nvim": { "branch": "master", "commit": "e30b7f2008e52442154b66f7c519bfd2f1e32acb" },
-  "KoalaVim": { "branch": "master", "commit": "cd119079f1f86b77d35fb5da4abcf196e3937444" },
+  "KoalaVim": { "branch": "master", "commit": "88beb9aef7c53606e00d797061920425b0842459" },
   "Navigator.nvim": { "branch": "master", "commit": "91d86506ac2a039504d5205d32a1d4bc7aa57072" },
   "NeoZoom.lua": { "branch": "main", "commit": "9c9dbe774575e982b8515f3a1ccd8de1df7729f1" },
   "SchemaStore.nvim": { "branch": "main", "commit": "fb7b9034285a5658c746faa12eff8c1c9d9b11b1" },
@@ -41,6 +41,7 @@
   "go.nvim": { "branch": "master", "commit": "41a18f0c05534c375bafec7ed05cdb409c4abcc6" },
   "goto-breakpoints.nvim": { "branch": "master", "commit": "d14776899eda4023667b246e5c53c14a7c41f88e" },
   "guess-indent.nvim": { "branch": "main", "commit": "2c510d3549d303db4596d0d5e22732bd7c0d1211" },
+  "herdr-nvim-nav": { "branch": "main", "commit": "0a05169a1d7a5669b4e5d5a08627412b019ab798" },
   "hex.nvim": { "branch": "master", "commit": "b46e63356a69e8d6f046c38a9708d55d17f15038" },
   "highlight-undo.nvim": { "branch": "main", "commit": "ee32e12693d70e66f954d09a504a7371d110fc27" },
   "hydra.nvim": { "branch": "master", "commit": "a05bc58c616ec7bf5d32f5f49a163c3d57865fab" },
